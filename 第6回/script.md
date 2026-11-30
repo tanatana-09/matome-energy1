@@ -231,8 +231,185 @@ $\omega_m=0$ の時の始動トルクが一般的に小さい．始動トルク�
 a,b,c層による起磁力： $F_a,F_b,F_c$ 
 （合成起磁力はこれらの和）
 
-これらをうまく調整して $F$ が $\omega$ で回転するようにする．
+これらをうまく調整して $F$ が $\omega$ で回転するようにする．(具体的には三相交流)
 
 ---
 
+![image](image/回転磁界1.png)
+
 固定子の三相巻線がほぼ正弦波起磁力が発生するように巻かれているとする．
+
+各々の巻線が $\theta$ に対して互いに $120\degree$ の位置に配置され，この三相巻線に電流 $i$ を流した場合の起磁力分布 $F_a, F_b, F_c$ を考える．
+
+$$
+\begin{aligned}
+F_a &= N_mi_a \sin{\theta}
+\\
+F_b &= N_mi_b \sin{(\theta-2\pi/3)}
+\\
+F_c &= N_mi_c \sin{(\theta-4\pi/3)}
+\end{aligned}
+$$
+
+三相a,b,c巻線に三相交流電流を流すと，
+
+$$
+\begin{aligned}
+i_a &= I_m\sin{\omega t}
+\\
+i_b &= I_m\sin{\left(\omega t-\frac{2}{3}\pi\right)}
+\\
+i_c &= I_m\sin{\left(\omega t-\frac{4}{3}\pi\right)}
+\end{aligned}
+$$
+
+合成起磁力 $F(\theta,t)$ は
+
+$$
+\begin{aligned}
+F(\theta,t) &= 
+N_mI_m\Bigl\{
+    \sin{\theta}\sin{\omega t}
+    + \sin{\left(\theta-\frac{2}{3}\pi\right)
+    \sin{\left(\omega t-\frac{2}{3}\pi\right)}}
+    \\
+    &\qquad    
+    + \sin{\left(\theta-\frac{4}{3}\pi\right)
+    \sin{\left(\omega t-\frac{4}{3}\pi\right)}}
+\Bigr\}
+\\
+&=\frac{3}{2}N_mI_m\cos(\theta-\omega t)
+\end{aligned}
+\\
+\theta:機械角、\omega t:電気角
+$$
+
+先生「一回手で計算してみた方がいいと思います」
+
+---
+
+![image](image/移動磁界.png)
+
+これは $\theta=\omega t$ の部分で最大値を有する正弦波  
+かつ $d\theta/dt=\omega$ の速度で移動する進行波
+
+![image](image/回転磁界2.png)
+
+---
+
+#### ・回転磁界:二相の場合
+
+![image](image/二相の回転磁界.png)
+
+二相交流：
+$\theta=90\degree$ の位相を有する2組の巻線を使用
+
+起磁力分布： $\pi/2$ の位相差を有し、
+
+$$
+F_a = N_mi\sin\theta,
+F_m =N_mi\sin\left(\theta-\frac{\pi}{2}\right)
+$$
+
+この巻線に二相交流を流す
+
+$$
+i_a = I_m\sin\omega t,
+i_m = I_m\sin\left(\omega t-\frac{\pi}{2}\right)
+$$
+
+---
+
+三相交流と同じように計算できる。
+
+$$
+\begin{aligned}
+F(\theta,t) 
+&=N_mI_m\Bigl\{
+    \sin\theta\sin\omega t
+    +\sin\Bigl(\theta-\frac{1}{2}\pi\Bigr)
+    \sin\Bigl(\omega t-\frac{1}{2}\pi\Bigr)
+\Bigr\}
+\\
+&=N_mI_m\cos(\theta-\omega t)
+\end{aligned}
+$$
+
+↑  三相の場合と比べて3/2倍大きさが異なる。(回転速度は変わらない)
+
+三相の場合 $F(\theta,t) = \frac{3}{2}N_mI_m\cos(\theta-\omega t)$ 
+
+![image](image/界磁回転子.png)
+
+1．電気子巻線に三相電流を流して，回転磁界を形成  
+2．開店時開に追従して界磁回転子が回転する
+
+---
+
+### <u>6．極数と角速度</u>
+
+![image](image/極数.png)
+
+右図のようにコイルが倍になったときを考える．
+
+$\theta=\pi/3$ ずつ空間的に位相の異なった三相巻線
+
+合成起磁力分布は
+
+$$
+\begin{aligned}
+F(\theta,t) 
+&=N_mI_m\Bigl\{
+    \sin2\theta\sin\omega t
+    + \sin2\Big(\theta-\frac{1}{3}\pi\Big)
+    \sin\Big(\omega t-\frac{2}{3}\pi\Big)
+    \\
+    &\quad
+    + \sin2\Big(\theta-\frac{2}{3}\pi\Big)
+    \sin\Big(\omega t-\frac{4}{3}\pi\Big)
+\Bigr\}
+\\
+&= \frac{3}{2}N_mI_m\cos(2\theta-\omega t)
+\end{aligned}
+$$
+
+$\theta = \frac{\omega t}{2}$ で $F(\theta,t)$ が最大となる．
+
+---
+
+#### ・同期速度
+
+回転磁界の回転速度のこと
+
+$$
+同期角速度\omega_s = \frac{2\omega_1}{p}
+= \frac{4\pi f}{p}　\mathrm{[rad/s]}
+$$
+
+ただし  
+極数：$p$  
+一次(界磁)巻線の電源周波数：$\omega_1 = 2\pi f$  
+回転磁界の角速度：$\omega_s$ 
+
+このとき
+
+$$
+同期速度n_s = \frac{\omega_s}{2\pi}　\mathrm{[rps]}
+\\[6pt]
+N_s = 60n_s = \frac{120f}{p}　\mathrm{[rpm]}
+$$
+
+---
+
+#### ・すべりと回転数
+
+回転機の回転数
+
+$$
+N = N_s(1-s)　\mathrm{[rpm]}
+\\[6pt]
+すべりs = \frac{\omega_s-\omega_m}{\omega_s}
+=\frac{N_s-N}{N_s}
+$$
+
+下付きsが付いてうほうが界磁回転子の方．
